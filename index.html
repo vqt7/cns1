@@ -1,0 +1,26 @@
+/*Imagine you're tasked with ensuring secure communication among field operatives in a
+covert operation. Design a C program implementing the Caesar Cipher algorithm to
+encrypt and decrypt messages exchanged between operatives, taking 'hello how are u' as
+the sample message and ensuring its confidentiality amidst potential interceptions.*/
+
+#include <stdio.h>
+void caesar(char text[], int shift) {
+ for (int i = 0; text[i] != '\0'; ++i) {
+ if (text[i] >= 'a' && text[i] <= 'z')
+ text[i] = 'a' + (text[i] - 'a' + shift) % 26;
+ else if (text[i] >= 'A' && text[i] <= 'Z')
+ text[i] = 'A' + (text[i] - 'A' + shift) % 26;
+ }
+}
+int main() {
+ char message[] = "hello how are u";
+ int key = 3;
+ printf("Original message: %s\n", message);
+ // Encryption
+ caesar(message, key);
+ printf("Encrypted message: %s\n", message);
+ // Decryption
+ caesar(message, -key);
+ printf("Decrypted message: %s\n", message);
+ return 0;
+}
